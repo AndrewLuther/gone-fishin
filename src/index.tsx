@@ -85,12 +85,12 @@ const commands: Command[] = [
       );
 
       if (response.cardBuffers) {
-        interaction.editReply({
+        await interaction.editReply({
           content: response.message,
           files: response.cardBuffers,
         });
       } else {
-        interaction.editReply(response.message);
+        await interaction.editReply(response.message);
       }
     },
   },
@@ -372,7 +372,11 @@ client.once(Events.ClientReady, (readyClient) => {
 
   browser = await puppeteer.launch({
     headless: true,
-    args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
+    args: [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage",
+    ],
   });
 })();
 

@@ -208,7 +208,7 @@ export async function voucherReceiveCommand(
     message: `You already received a free voucher today! Try again in ${timeUntilNextVoucher}.`,
   };
 
-  if (Date.now() - user.lastFreeVoucher > fishinWaitTime) {
+  if (Date.now() - user.lastFreeVoucher > voucherWaitTime) {
     const userResult = await db
       .update(userTable)
       .set({ lastFreeVoucher: Date.now() })
@@ -253,8 +253,8 @@ export async function goFishinCommand(
     if (random < 1) {
       // very rare event 1%
       if (random2 < 50) {
-        giveVouchers(user, 20);
-        fishResponse.message = "Woah!! You got 5 pack vouchers!!";
+        await giveVouchers(user, 20);
+        fishResponse.message = "Woah!! You got 20 pack vouchers!!";
       } else {
         const cardBuffers = await giveCards(user, 2, randomNumCards, browser);
         fishResponse.cardBuffers = cardBuffers;
@@ -265,22 +265,22 @@ export async function goFishinCommand(
       if (random2 < 50 && availibleSets.length > 0) {
         const randomSet =
           availibleSets[Math.floor(Math.random() * availibleSets.length)];
-        givePacks(user, randomSet!.id, 3);
+        await givePacks(user, randomSet!.id, 3);
         fishResponse.message = `Nice! You fished up 3 packs of **${randomSet?.name}**!`;
       } else {
-        giveVouchers(user, 5);
-        fishResponse.message = "Nice! You fished up 2 pack vouchers!";
+        await giveVouchers(user, 5);
+        fishResponse.message = "Nice! You fished up 5 pack vouchers!";
       }
     } else if (random < 16) {
       // pretty uncommon event 10%
-      giveVouchers(user, 2);
-      fishResponse.message = "You fished up 1 pack voucher!";
+      await giveVouchers(user, 2);
+      fishResponse.message = "You fished up 2 pack vouchers!";
     } else if (random < 41) {
       // uncommon event 25%
       if (random2 < 50 && availibleSets.length > 0) {
         const randomSet =
           availibleSets[Math.floor(Math.random() * availibleSets.length)];
-        givePacks(user, randomSet!.id, 1);
+        await givePacks(user, randomSet!.id, 1);
         fishResponse.message = `You fished up 1 pack of **${randomSet?.name}**!`;
       } else {
         const cardBuffers = await giveCards(user, 1, randomNumCards, browser);
